@@ -428,12 +428,34 @@ def pick_folder() -> str | None:
             result = subprocess.run(
                 ["zenity", "--file-selection", "--directory"],
                 stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
                 text=True,
             )
             return result.stdout.strip() or None
         except FileNotFoundError:
-            return None
-    return filedialog.askdirectory() or None
+            pass
+        try:
+            result = subprocess.run(
+                ["kdialog", "--getexistingdirectory"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+            )
+            return result.stdout.strip() or None
+        except FileNotFoundError:
+            pass
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+
+        root = tk.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+        path = filedialog.askdirectory()
+        root.destroy()
+        return path or None
+    except Exception:
+        return None
 
 
 def find_paths(folder_path: str) -> tuple[str | None, str | None]:
