@@ -1,0 +1,15 @@
+[project]
+name = "applejournaltowebpage"
+version = "0.1.0"
+description = "Convert Apple Journal entries to static HTML and Markdown files"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "boto3",
+    "pillow",
+    "pillow-heif",
+    "python-dotenv",
+]
+
+[tool.uv]
+package = false
